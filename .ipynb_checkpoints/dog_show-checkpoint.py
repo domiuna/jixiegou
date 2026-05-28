@@ -1,0 +1,53 @@
+from subprocess import Popen
+from demos.uiutils import dog,draw,display,Button
+
+import sys,time
+from PIL import Image
+
+#IniT Key
+button = Button()
+
+#PIC PATH
+pic_path = "./demos/expression/"
+
+def show(expression_name_cs, pic_num):
+    global canvas
+    for i in range(0, pic_num):
+        exp = Image.open(pic_path + expression_name_cs + "/" + str(i + 1) + ".png")
+        display.ShowImage(exp)
+        time.sleep(0.1)
+        if button.press_b():
+            dog.perform(0)
+            sys.exit()
+
+dog.reset()
+dog.perform(1)
+
+#Play Music
+proc = Popen("mplayer ./demos/music/sunshinerainbowwhitepony.mp3", shell=True)
+
+start_time = time.time()
+duration = 150
+
+while time.time() - start_time < duration:  # 只要没到3分钟就继续
+
+        show("sad", 14)
+        show("naughty", 14)
+        show("boring", 14)
+        show("angry", 13)
+        show("shame", 11)
+        show("surprise", 15)
+        show("happy", 12)
+        show("sleepy", 19)
+        show("seek", 12)
+        show("lookaround", 12)
+        show("love", 13)
+        show("awkwardness", 11)
+        show("eyes", 15)
+        show("guffaw", 8)
+        show("query", 7)
+        show("Shakehead", 7)
+        show("Stun", 8)
+        show("wronged", 14)
+dog.perform(0)
+proc.kill()
